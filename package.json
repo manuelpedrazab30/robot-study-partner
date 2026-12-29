@@ -10,6 +10,15 @@
     "test": "vitest run",
     "puzzles": "node scripts/build-puzzles.mjs"
   },
-  "dependencies": { "chess.js": "^1.4.0", "cm-chessboard": "^8.15.8" },
-  "devDependencies": { "typescript": "^7.1.2", "vite": "^8.4.6", "vitest": "^5.1.2" }
+  "dependencies": {
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "@fontsource/vt323": "^6.0.1",
+    "chess.js": "^1.4.0",
+    "cm-chessboard": "^8.15.8"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
 }

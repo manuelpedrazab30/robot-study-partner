@@ -4,6 +4,7 @@ import puzzles from '../public/puzzles.json';
 import { complete, isDue, schedule } from '../src/body/reminders';
 import { currentStreak, emptyProgress, INTERVALS, pick, record, routine } from '../src/chess/progress';
 import { parseUci, type Puzzle, PuzzleRun } from '../src/chess/puzzle';
+import { CAPACITY, sand } from '../src/timer/hourglass';
 import { format, idle, pause, remaining, resume, start, tick } from '../src/timer/timer';
 
 const preset = { focusMin: 25, breakMin: 5 };
@@ -73,5 +74,16 @@ describe('progreso', () => {
     expect(first.rating).toBe(Math.min(...all.filter((p) => p.theme === 'mate1').map((p) => p.rating)));
     const ids = routine(all, emptyProgress, 0).map((x) => x.puzzle.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('reloj de arena', () => {
+  it('no pierde ni inventa arena', () => {
+    for (const p of [-1, 0, 0.25, 0.5, 0.99, 1, 2]) {
+      const { top, bottom } = sand(p);
+      expect(top.length + bottom.length).toBe(CAPACITY);
+    }
+    expect(sand(0).bottom).toHaveLength(0);
+    expect(sand(1).top).toHaveLength(0);
   });
 });

@@ -23,7 +23,7 @@ for (const size of [180, 512]) {
   const raw = Buffer.alloc((size * 3 + 1) * size);
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++)
-      if (inEye(x, y)) raw.set([86, 196, 255], y * (size * 3 + 1) + 1 + x * 3);
+      if (inEye(x, y)) raw.set([255, 154, 60], y * (size * 3 + 1) + 1 + x * 3);
   const head = Buffer.alloc(13);
   head.writeUInt32BE(size, 0);
   head.writeUInt32BE(size, 4);

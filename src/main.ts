@@ -1,3 +1,6 @@
+import '@fontsource/pixelify-sans/latin-400.css';
+import '@fontsource/pixelify-sans/latin-600.css';
+import '@fontsource/vt323/latin-400.css';
 import './style.css';
 import { EXERCISES, POSTURE_CHECK } from './body/exercises';
 import { complete, isDue, rollDay, schedule, SNOOZE_MIN, type Reminder } from './body/reminders';
@@ -6,6 +9,7 @@ import { createFace } from './face/face';
 import { phrase } from './face/phrases';
 import { beep, keepAwake, onShake, unlockAudio } from './platform';
 import { dayKey, load, save } from './store';
+import { drawHourglass } from './timer/hourglass';
 import * as T from './timer/timer';
 
 const PRESETS: T.Preset[] = [{ focusMin: 25, breakMin: 5 }, { focusMin: 45, breakMin: 10 }];
@@ -54,6 +58,7 @@ function render() {
   if (finished) {
     timer = state;
     save('timer', timer);
+    if (finished === 'focus') flip();
     sound(finished === 'focus' ? [523, 659, 784] : [784, 523]);
     face.flash('happy', 4000);
     say(phrase(finished === 'focus' ? 'break' : 'back'));
@@ -67,8 +72,9 @@ function render() {
   const active = timer.status !== 'idle';
   const left = T.remaining(timer, now);
   $('time').textContent = active ? T.format(left) : '';
-  $('ring').classList.toggle('on', active);
-  $('ring').querySelector('circle')!.style.strokeDashoffset = active ? String(100 - (left / timer.totalMs) * 100) : '0';
+  $('face').classList.toggle('timing', active);
+  $('hourglass').toggleAttribute('hidden', !active);
+  paintHourglass();
   $('timer-idle').hidden = active;
   $('timer-active').hidden = !active;
   $('pause').textContent = timer.status === 'paused' ? 'Seguir' : 'Pausar';
@@ -89,6 +95,20 @@ function render() {
   $('home').style.transform = `translate(${(m % 5) - 2}px, ${(m % 3) - 1}px)`;
 }
 
+let frame = 0;
+function paintHourglass() {
+  if (timer.status === 'idle') return;
+  const progress = 1 - T.remaining(timer, Date.now()) / timer.totalMs;
+  drawHourglass($<HTMLCanvasElement>('hourglass'), progress, frame, timer.status === 'running');
+}
+/** Da la vuelta al reloj al empezar cada bloque. */
+function flip() {
+  const el = $('hourglass');
+  el.classList.remove('flip');
+  void el.offsetWidth;
+  el.classList.add('flip');
+}
+
 const actions: Record<string, (el: HTMLElement) => void> = {
   wake() {
     unlockAudio();
@@ -107,6 +127,7 @@ const actions: Record<string, (el: HTMLElement) => void> = {
     save('settings', settings);
     $('menu').hidden = true;
     setTimer(T.start('focus', PRESETS[settings.preset], Date.now()));
+    flip();
     say(phrase('focus'));
   },
   pause() {
@@ -161,6 +182,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 setInterval(render, 500);
+setInterval(() => { frame++; paintHourglass(); }, 160);
 render();
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js');

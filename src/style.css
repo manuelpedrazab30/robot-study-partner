@@ -1,12 +1,12 @@
-:root { --bg:#000; --panel:#101418; --ink:#eef3f7; --muted:#8b97a3; --accent:#56c4ff; color-scheme: dark; }
+:root { --bg:#000; --panel:#101418; --ink:#eef3f7; --muted:#8b97a3; --accent:#ff9a3c; color-scheme: dark; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
-  font:16px/1.4 -apple-system, system-ui, sans-serif; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+  font:17px/1.4 'Pixelify Sans', ui-monospace, monospace; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
 [hidden] { display:none !important; }
 button, select { font:inherit; color:var(--ink); background:var(--panel); border:1px solid #232b33; border-radius:14px; padding:.7em 1.1em; min-height:44px; }
 button:active { transform:scale(.97); }
 button:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-button.primary { background:var(--accent); border-color:var(--accent); color:#00131f; font-weight:600; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#1f0d00; font-weight:600; }
 button.quiet { background:none; border-color:transparent; color:var(--muted); }
 h2 { margin:.1em 0 .3em; font-size:1.45rem; text-wrap:balance; }
 p { margin:.25em 0; }
@@ -23,19 +23,21 @@ body.night::after { content:""; position:fixed; inset:0; background:rgb(0 0 0 / 
 #home { display:flex; flex-direction:column; align-items:center; transition:transform 1s; }
 #home header { align-self:stretch; display:flex; justify-content:space-between; color:var(--muted); font-variant-numeric:tabular-nums; }
 #home footer { text-align:center; min-height:4.2rem; }
-#time { font-size:2rem; font-variant-numeric:tabular-nums; min-height:1.4em; }
+#clock, #time { font-family:'VT323', ui-monospace, monospace; }
+#clock { font-size:1.4rem; }
+#time { font-size:3rem; line-height:1; font-variant-numeric:tabular-nums; min-height:1.4em; }
 #say { color:var(--muted); }
 #face { flex:1; min-height:0; width:100%; position:relative; background:none; border:0; display:grid; place-items:center; }
 #face:active { transform:none; }
-#ring { position:absolute; height:100%; max-width:100%; transform:rotate(-90deg); fill:none; stroke:var(--accent); stroke-width:1.2; opacity:0; }
-#ring circle { stroke-dasharray:100; stroke-linecap:round; }
-#ring.on { opacity:.55; }
+#face.timing { display:flex; align-items:center; justify-content:center; gap:7vw; }
+#hourglass { height:min(70%, 240px); aspect-ratio:17/24; flex:none; image-rendering:pixelated; }
+#hourglass.flip { animation:flip .7s ease-in-out; }
+@keyframes flip { from { transform:rotate(-180deg); } }
 
 /* Ojos */
-#eyes { display:flex; gap:min(9vw, 9vh, 80px); transform:translate(var(--look-x, 0), var(--look-y, 0)); transition:transform .25s ease-out; }
+#eyes { display:flex; gap:min(9vw, 9vh, 80px); transform:translate(var(--look-x, 0), var(--look-y, 0)); transition:transform 1.2s ease-in-out; }
 .eye { width:min(20vw, 26vh, 150px); height:min(26vw, 34vh, 195px); background:var(--accent); border-radius:32%;
-  box-shadow:0 0 40px rgb(86 196 255 / .35); transition:height .15s, border-radius .25s, transform .25s; }
-#eyes.blink .eye { height:6px; border-radius:3px; }
+  box-shadow:0 0 40px rgb(255 154 60 / .35); transition:height .15s, border-radius .25s, transform .25s; }
 #eyes[data-mood=focus] .eye { height:min(16vw, 20vh, 115px); border-radius:28%; }
 #eyes[data-mood=happy] .eye { background:none; box-shadow:none; border:min(4vh, 18px) solid var(--accent); border-bottom-color:transparent;
   border-left-color:transparent; border-right-color:transparent; border-radius:50%; }
@@ -45,7 +47,7 @@ body.night::after { content:""; position:fixed; inset:0; background:rgb(0 0 0 / 
 #eyes[data-mood=dizzy] .eye:last-child { animation-direction:reverse; }
 @keyframes stretch { 50% { transform:translateY(-18px) scaleY(1.15); } }
 @keyframes dizzy { 0%{transform:translate(10px,0)} 25%{transform:translate(0,10px)} 50%{transform:translate(-10px,0)} 75%{transform:translate(0,-10px)} 100%{transform:translate(10px,0)} }
-@media (prefers-reduced-motion: reduce) { .eye { animation:none !important; } }
+@media (prefers-reduced-motion: reduce) { .eye, #hourglass { animation:none !important; } }
 
 #card article { max-width:34rem; text-align:center; }
 #card ol { text-align:left; margin:.4em auto 1em; padding-left:1.4em; }
@@ -60,7 +62,10 @@ body.night::after { content:""; position:fixed; inset:0; background:rgb(0 0 0 / 
 .grid { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
 .grid button { padding:.5em .6em; }
 @media (orientation: portrait) {
+  #face.timing { flex-direction:column; }
+  #face.timing #hourglass { height:min(38%, 240px); }
   #chess { flex-direction:column; justify-content:flex-start; }
   #board { width:min(100vw - 32px, 60dvh); }
   #chess aside { width:100%; min-height:0; }
 }
+.cm-chessboard .markers .marker.marker-frame-primary { stroke:var(--accent); stroke-width:3px; opacity:1; }
