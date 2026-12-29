@@ -5,6 +5,7 @@ export const PHRASES = {
   back: ['Descanso terminado. ¿Otro bloque?'],
   stretch: ['Hora de enderezarse.'],
   done: ['Tu espalda te lo agradece.', '¡Eso!'],
+  solved: ['¡Bien!', '¡Eso!', 'Buena jugada.'],
   dizzy: ['¡Ey, me mareo!', 'Todo me da vueltas…'],
 };
 

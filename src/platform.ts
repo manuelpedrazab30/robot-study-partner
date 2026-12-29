@@ -51,3 +51,20 @@ export async function onShake(callback: () => void): Promise<void> {
     if (a && Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0) > 14) callback();
   });
 }
+
+/** Voz del sistema en español. Las frases se encolan; `hush` las corta. */
+export function speak(text: string): void {
+  if (!('speechSynthesis' in window) || !text) return;
+  const voices = speechSynthesis.getVoices().filter((v) => v.lang.startsWith('es'));
+  const voice = ['es-CO', 'es-US', 'es-MX'].map((lang) => voices.find((v) => v.lang.replace('_', '-') === lang)).find(Boolean) ?? voices[0];
+  const line = new SpeechSynthesisUtterance(text);
+  line.lang = voice?.lang ?? 'es-US';
+  if (voice) line.voice = voice;
+  line.pitch = 1.4; // un poco más agudo, para que suene a robot
+  line.rate = 1.02;
+  speechSynthesis.speak(line);
+}
+
+export function hush(): void {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
