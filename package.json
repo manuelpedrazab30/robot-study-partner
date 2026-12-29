@@ -1,0 +1,15 @@
+{
+  "name": "robot-study-partner",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "puzzles": "node scripts/build-puzzles.mjs"
+  },
+  "dependencies": { "chess.js": "^1.4.0", "cm-chessboard": "^8.15.8" },
+  "devDependencies": { "typescript": "^7.1.2", "vite": "^8.4.6", "vitest": "^5.1.2" }
+}

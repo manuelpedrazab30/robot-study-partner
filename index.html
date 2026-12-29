@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Robot">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <title>Robot Study Partner</title>
+</head>
+<body>
+  <main id="app">
+    <section id="home" class="screen">
+      <header><span id="clock"></span><span id="today"></span></header>
+      <button id="face" type="button" aria-label="Abrir menú">
+        <svg id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="100"/></svg>
+        <span id="eyes" data-mood="awake"><i class="eye"></i><i class="eye"></i></span>
+      </button>
+      <footer><p id="time"></p><p id="say" aria-live="polite"></p></footer>
+    </section>
+
+    <nav id="menu" class="overlay" hidden>
+      <div id="timer-idle" class="row">
+        <button type="button" data-action="focus" data-preset="0">Foco 25/5</button>
+        <button type="button" data-action="focus" data-preset="1">Foco 45/10</button>
+      </div>
+      <div id="timer-active" class="row" hidden>
+        <button type="button" data-action="pause" id="pause">Pausar</button>
+        <button type="button" data-action="stop">Terminar</button>
+      </div>
+      <div class="row">
+        <button type="button" data-action="stretch">Estirarme</button>
+        <button type="button" data-action="chess">Ajedrez</button>
+        <button type="button" data-action="settings">Ajustes</button>
+      </div>
+      <button type="button" data-action="close" class="quiet">Cerrar</button>
+    </nav>
+
+    <section id="card" class="overlay" hidden>
+      <article>
+        <p class="muted"><span id="ex-count"></span></p>
+        <h2 id="ex-name"></h2>
+        <p id="ex-short"></p>
+        <p id="ex-reps" class="accent"></p>
+        <ol id="ex-how" hidden></ol>
+        <div class="row">
+          <button type="button" data-action="done" class="primary">Hecho</button>
+          <button type="button" data-action="snooze">En 5 min</button>
+          <button type="button" data-action="how">Cómo se hace</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="chess" class="screen" hidden>
+      <div id="board"></div>
+      <aside>
+        <p id="chess-title" class="muted"></p>
+        <h2 id="chess-status" aria-live="polite"></h2>
+        <p id="chess-habit" class="muted">Antes de mover: ¿jaques? ¿capturas? ¿amenazas?</p>
+        <div id="chess-menu" class="grid"></div>
+        <div class="row">
+          <button type="button" data-action="hint" id="hint" hidden>Pista</button>
+          <button type="button" data-action="next" id="next" class="primary" hidden>Siguiente</button>
+          <button type="button" data-action="chess-back" id="chess-back" class="quiet">Volver</button>
+        </div>
+      </aside>
+    </section>
+
+    <form id="settings" class="overlay" hidden>
+      <label>Aviso de postura cada
+        <select name="every"><option value="0">nunca</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option></select>
+      </label>
+      <label><input type="checkbox" name="sound"> Sonidos</label>
+      <label><input type="checkbox" name="night"> Atenuar de noche (22:00 a 7:00)</label>
+      <p id="posture" class="muted"></p>
+      <p id="wake-note" class="muted"></p>
+      <button type="button" data-action="close-settings" class="primary">Listo</button>
+    </form>
+
+    <div id="boot" class="overlay"><button type="button" data-action="wake" class="primary">Despertar</button></div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

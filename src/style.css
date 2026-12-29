@@ -1,0 +1,66 @@
+:root { --bg:#000; --panel:#101418; --ink:#eef3f7; --muted:#8b97a3; --accent:#56c4ff; color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink);
+  font:16px/1.4 -apple-system, system-ui, sans-serif; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+[hidden] { display:none !important; }
+button, select { font:inherit; color:var(--ink); background:var(--panel); border:1px solid #232b33; border-radius:14px; padding:.7em 1.1em; min-height:44px; }
+button:active { transform:scale(.97); }
+button:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#00131f; font-weight:600; }
+button.quiet { background:none; border-color:transparent; color:var(--muted); }
+h2 { margin:.1em 0 .3em; font-size:1.45rem; text-wrap:balance; }
+p { margin:.25em 0; }
+.muted { color:var(--muted); font-size:.9rem; }
+.accent { color:var(--accent); font-weight:600; }
+.row { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; }
+.screen, .overlay { position:fixed; inset:0;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.overlay { z-index:5; background:rgb(0 0 0 / .9); display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:.9rem; overflow:auto; }
+#boot { background:var(--bg); z-index:10; }
+#boot button { font-size:1.4rem; padding:.8em 2em; }
+body.night::after { content:""; position:fixed; inset:0; background:rgb(0 0 0 / .3); pointer-events:none; z-index:20; }
+
+#home { display:flex; flex-direction:column; align-items:center; transition:transform 1s; }
+#home header { align-self:stretch; display:flex; justify-content:space-between; color:var(--muted); font-variant-numeric:tabular-nums; }
+#home footer { text-align:center; min-height:4.2rem; }
+#time { font-size:2rem; font-variant-numeric:tabular-nums; min-height:1.4em; }
+#say { color:var(--muted); }
+#face { flex:1; min-height:0; width:100%; position:relative; background:none; border:0; display:grid; place-items:center; }
+#face:active { transform:none; }
+#ring { position:absolute; height:100%; max-width:100%; transform:rotate(-90deg); fill:none; stroke:var(--accent); stroke-width:1.2; opacity:0; }
+#ring circle { stroke-dasharray:100; stroke-linecap:round; }
+#ring.on { opacity:.55; }
+
+/* Ojos */
+#eyes { display:flex; gap:min(9vw, 9vh, 80px); transform:translate(var(--look-x, 0), var(--look-y, 0)); transition:transform .25s ease-out; }
+.eye { width:min(20vw, 26vh, 150px); height:min(26vw, 34vh, 195px); background:var(--accent); border-radius:32%;
+  box-shadow:0 0 40px rgb(86 196 255 / .35); transition:height .15s, border-radius .25s, transform .25s; }
+#eyes.blink .eye { height:6px; border-radius:3px; }
+#eyes[data-mood=focus] .eye { height:min(16vw, 20vh, 115px); border-radius:28%; }
+#eyes[data-mood=happy] .eye { background:none; box-shadow:none; border:min(4vh, 18px) solid var(--accent); border-bottom-color:transparent;
+  border-left-color:transparent; border-right-color:transparent; border-radius:50%; }
+#eyes[data-mood=sleep] .eye { height:10px; border-radius:6px; opacity:.45; }
+#eyes[data-mood=stretch] .eye { animation:stretch 1.4s ease-in-out infinite; }
+#eyes[data-mood=dizzy] .eye { border-radius:50%; animation:dizzy .5s linear infinite; }
+#eyes[data-mood=dizzy] .eye:last-child { animation-direction:reverse; }
+@keyframes stretch { 50% { transform:translateY(-18px) scaleY(1.15); } }
+@keyframes dizzy { 0%{transform:translate(10px,0)} 25%{transform:translate(0,10px)} 50%{transform:translate(-10px,0)} 75%{transform:translate(0,-10px)} 100%{transform:translate(10px,0)} }
+@media (prefers-reduced-motion: reduce) { .eye { animation:none !important; } }
+
+#card article { max-width:34rem; text-align:center; }
+#card ol { text-align:left; margin:.4em auto 1em; padding-left:1.4em; }
+#settings label { display:flex; gap:.6rem; align-items:center; min-height:44px; }
+#settings input { width:22px; height:22px; accent-color:var(--accent); }
+
+/* Ajedrez */
+#chess { display:flex; gap:16px; align-items:center; justify-content:center; }
+#board { width:min(100dvh - 32px, 62vw); aspect-ratio:1; flex:none; }
+#chess aside { flex:1; max-width:22rem; max-height:100%; overflow:auto; display:flex; flex-direction:column; gap:.5rem; }
+#chess aside .row { justify-content:flex-start; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+.grid button { padding:.5em .6em; }
+@media (orientation: portrait) {
+  #chess { flex-direction:column; justify-content:flex-start; }
+  #board { width:min(100vw - 32px, 60dvh); }
+  #chess aside { width:100%; min-height:0; }
+}
